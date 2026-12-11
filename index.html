@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Projeto Shape: dieta, treinos e evolução corporal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Projeto Shape</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f30;--panel2:#1c2c40;--line:#2b3e55;--text:#f4f7fb;--muted:#a8b8cb;--green:#72e0ad;--green2:#1d7658;--orange:#ffca7a;--red:#ff9292}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101c2d 55%,#0c1725);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:86px}
+header{padding:22px 18px 16px;position:sticky;top:0;z-index:5;background:#0b1220ed;backdrop-filter:blur(12px);border-bottom:1px solid #24354a}
+.brand{display:flex;align-items:center;justify-content:space-between;max-width:850px;margin:auto}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand h1{font-size:23px;margin:2px 0 0;letter-spacing:.5px}.logo{width:44px;height:44px;border-radius:15px;background:#1b3b36;display:grid;place-items:center;color:var(--green);font-size:24px}
+main{max-width:850px;margin:auto;padding:16px}.hero{background:linear-gradient(130deg,#1c4c43,#172d40 70%);border:1px solid #376456;border-radius:22px;padding:19px;margin-bottom:16px}.hero small{color:#b9d7cd;font-weight:700;letter-spacing:1px}.hero h2{font-size:27px;margin:8px 0 4px}.hero p{color:#d0e2dc;margin:0;line-height:1.45}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#0c1d2c88;padding:12px;border-radius:14px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#c1d2df}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0c1523f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));gap:3px;backdrop-filter:blur(15px)}nav button{flex:1;max-width:130px;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;border-radius:12px}nav button span{display:block;font-size:19px;margin-bottom:2px}nav button.active{background:#1b3b36;color:var(--green)}
+h2.section{font-size:20px;margin:8px 0 13px}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:11px 0}.card h3{margin:0 0 8px;font-size:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#203b36;color:var(--green);font-weight:700}.pill.orange{background:#45351f;color:var(--orange)}.meal-time{color:var(--green);font-size:12px;font-weight:800}.food{line-height:1.6;color:#dbe5ef}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);padding:13px;border-radius:14px}.metric b{font-size:20px;display:block}.metric small{color:var(--muted)}
+button, input, textarea, select{font:inherit}button.action{border:0;border-radius:12px;background:var(--green);color:#10231d;font-weight:800;padding:11px 14px;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45}
+.daybar{display:flex;gap:6px;overflow:auto;padding:3px 0 10px}.daybar button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:9px 12px}.daybar button.active{background:#1b3b36;color:var(--green);border-color:#376456}
+.exercise{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise input{width:19px;height:19px;accent-color:var(--green)}.exercise .name{flex:1}.exercise small{display:block;color:var(--muted);margin-top:3px}.exercise.done .name{text-decoration:line-through;color:#7f91a6}
+input.field,textarea.field{width:100%;background:#0d1826;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;margin:5px 0 12px;outline:none}label{font-size:12px;color:var(--muted);font-weight:700}
+.progressbar{height:9px;border-radius:9px;background:#29384b;overflow:hidden}.progressbar div{height:100%;background:var(--green);width:0;transition:.2s}
+.timer{font-size:42px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;margin:12px}.timer-controls{display:flex;justify-content:center;gap:8px}
+.checkrow{display:flex;align-items:center;gap:10px;padding:9px 0}.checkrow input{accent-color:var(--green);width:18px;height:18px}
+.chart{display:flex;align-items:end;gap:8px;height:145px;padding:12px 4px 2px}.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}.bar{width:100%;max-width:34px;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#72e0ad,#287b60)}.barwrap small{font-size:10px;color:var(--muted)}.barwrap b{font-size:10px;color:var(--text)}.notice{border-left:3px solid var(--orange);padding:10px 12px;background:#302719;border-radius:0 10px 10px 0;color:#f5dfbd;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#71839a;font-size:11px;padding:20px 0}
+@media(min-width:650px){main{padding:24px}.stats{max-width:520px}.hero{padding:25px}.hero h2{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div><div class="eyebrow">SEU PROGRAMA DE RECOMPOSIÇÃO</div><h1>PROJETO SHAPE</h1></div><div class="logo">✦</div></div></header>
+<main id="app"></main>
+<nav id="nav">
+<button data-tab="home" class="active"><span>⌂</span>Início</button>
+<button data-tab="dieta"><span>🥗</span>Dieta</button>
+<button data-tab="treino"><span>🏋️</span>Treino</button>
+<button data-tab="evolucao"><span>📈</span>Evolução</button>
+<button data-tab="agenda"><span>🗓️</span>Agenda</button>
+<button data-tab="guia"><span>☰</span>Guia</button>
+</nav>
+<script>
+const meals=[
+{time:"07:00",name:"Café da manhã",items:"3 ovos; 40 g de aveia; 1 porção de mamão ou maçã."},
+{time:"12:00",name:"Almoço",items:"150 g de frango; 120 g de arroz; 100 g de feijão; salada e legumes; 1 colher de chá de azeite."},
+{time:"15:00",name:"Lanche",items:"2 ovos; 250 ml de leite; 20 g de aveia; 1 fruta."},
+{time:"19:00",name:"Jantar",items:"150 g de frango ou peixe; 100 g de arroz; 100 g de feijão; verduras e legumes."}
+];
+const plans={
+"Segunda":{type:"Musculação A",items:[["Leg press — amplitude confortável","3 × 12"],["Cadeira extensora*","2 × 12"],["Supino máquina","3 × 10"],["Remada baixa","3 × 12"],["Elevação pélvica","3 × 12"],["Prancha abdominal","3 × 30 s"]]},
+"Terça":{type:"Recuperação ativa",items:[["Caminhada leve","20–30 min"],["Mobilidade de quadril","5 min"],["Mobilidade de tornozelo","5 min"]]},
+"Quarta":{type:"Musculação B",items:[["Mesa flexora","3 × 12"],["Stiff com halteres","3 × 10"],["Puxada frontal","3 × 12"],["Desenvolvimento máquina","3 × 10"],["Rosca bíceps","3 × 12"],["Tríceps na polia","3 × 12"],["Dead bug","3 × 10 por lado"]]},
+"Quinta":{type:"Condicionamento leve",items:[["Caminhada leve","25–30 min"],["Equilíbrio","5 min"],["Mobilidade geral","5 min"]]},
+"Sexta":{type:"Musculação C",items:[["Cadeira flexora","3 × 12"],["Elevação pélvica","3 × 12"],["Supino inclinado","3 × 10"],["Remada máquina","3 × 10"],["Elevação lateral","3 × 12"],["Panturrilha","3 × 15"],["Prancha lateral","3 × 20 s por lado"]]},
+"Sábado":{type:"Atividade opcional",items:[["Caminhada leve ou atividade recreativa","20–30 min"]]},
+"Domingo":{type:"Descanso",items:[["Recuperação e sono","—"]]}
+};
+let tab="home",day="Segunda",timer=90,interval=null;
+const store=(k,v)=>localStorage.setItem("shape_"+k,JSON.stringify(v));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem("shape_"+k))??d}catch{return d}};
+const app=document.getElementById("app");
+function nav(t){tab=t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));render()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>nav(b.dataset.tab));
+function card(title,body,extra=""){return `<section class="card ${extra}"><h3>${title}</h3>${body}</section>`}
+function render(){
+if(tab==="home"){
+const w=load("weight","87"),goal=82;
+app.innerHTML=`<section class="hero"><small>MISSÃO • RECOMPOSIÇÃO CORPORAL</small><h2>Mais força.<br>Menos gordura.</h2><p>Construa um corpo mais forte e atlético, com consistência e evolução gradual.</p><div class="stats"><div class="stat"><b>${w} kg</b><span>Peso registrado</span></div><div class="stat"><b>${goal} kg</b><span>Meta inicial</span></div><div class="stat"><b>3×</b><span>Musculação/semana</span></div></div></section>
+${card("Seu foco desta fase",`<div class="grid2"><div class="metric"><b>1.900–2.000</b><small>kcal/dia estimadas</small></div><div class="metric"><b>150 g</b><small>proteína/dia estimada</small></div></div><p class="muted">Metas iniciais para testar e ajustar após 2–3 semanas, conforme peso, cintura, fome, energia e desempenho.</p>`)}
+${card("Checklist da semana",["Seguir o cardápio na maior parte dos dias","Realizar os 3 treinos de força","Fazer recuperação ativa sem exageros","Registrar peso e cintura"].map((x,i)=>`<label class="checkrow"><input type="checkbox" data-week="${i}" ${load("week",[]).includes(i)?"checked":""}>${x}</label>`).join("")+`<div class="progressbar"><div id="weekbar"></div></div><p class="muted" id="weekcount"></p>`)}
+${card("Acesso rápido",`<div class="grid2"><button class="action" onclick="nav('dieta')">Ver minha dieta</button><button class="action secondary" onclick="nav('treino')">Abrir treino</button></div>`)}`;
+}else if(tab==="dieta"){
+app.innerHTML=`<h2 class="section">Seu cardápio diário</h2><p class="muted">Porções de arroz, feijão e carnes consideradas depois de cozidas.</p>${meals.map((m,i)=>card(`<span class="meal-time">${m.time}</span> · ${m.name}`,`<div class="food">${m.items}</div>`)).join("")}
+${card("Substituições econômicas",`<div class="food">• Frango: ovos, sardinha ou peixe.<br>• Arroz: batata ou macaxeira.<br>• Feijão: lentilha ou ervilha.<br>• Mamão: maçã, laranja ou fruta da estação.</div>`)}
+${card("Hidratação",`Beba água regularmente ao longo do dia. Em sessões longas ou com muito suor, ajuste a ingestão às condições do treino.`)}
+<div class="notice">As calorias e os macronutrientes são estimativas, não uma prescrição clínica. A quantidade pode precisar de ajuste individual; não faça cortes agressivos.</div>`;
+}else if(tab==="treino"){
+app.innerHTML=`<h2 class="section">Central de treinamento</h2><div class="daybar">${Object.keys(plans).map(d=>`<button class="${day===d?"active":""}" onclick="setDay('${d}')">${d.slice(0,3)}</button>`).join("")}</div><div class="row"><h3>${day}</h3><span class="pill">${plans[day].type}</span></div><p class="muted">Marque cada exercício ao concluir. As marcações ficam salvas neste aparelho.</p>${card("Sessão do dia",plans[day].items.map((x,i)=>{let key=day+"_"+i,done=load("done",[]).includes(key);return `<label class="exercise ${done?"done":""}"><input type="checkbox" data-ex="${key}" ${done?"checked":""}><span class="name">${x[0]}<small>${x[1]}</small></span></label>`}).join(""))}
+${card("Cronômetro de descanso",`<div class="timer" id="timer">${fmt(timer)}</div><div class="timer-controls"><button class="action" onclick="startTimer()">Iniciar 90 s</button><button class="action secondary" onclick="resetTimer()">Reiniciar</button></div><p class="muted">Use 60–90 segundos entre séries como referência; aumente se precisar recuperar a respiração e a técnica.</p>`)}
+<div class="notice">*Se um exercício causar dor no joelho, interrompa-o. Não force a amplitude. Se houver dor persistente, procure avaliação de fisioterapeuta ou médico antes de progredir. Comece com cargas leves e sem saltos ou tiros nesta fase inicial.</div>`;
+}else if(tab==="evolucao"){
+let logs=load("logs",[]);
+app.innerHTML=`<h2 class="section">Evolução corporal</h2><p class="muted">Registre medidas em condições parecidas, de preferência pela manhã.</p>${card("Nova avaliação",`<label>Peso (kg)</label><input class="field" id="weight" type="number" step=".1" value="${load("weight","87")}"><label>Cintura na altura do umbigo (cm)</label><input class="field" id="waist" type="number" step=".1" placeholder="Ex.: 98" value="${load("waist","")}"><label>Observações</label><textarea class="field" id="notes" rows="3" placeholder="Energia, força, sono, dificuldades..."></textarea><button class="action" onclick="saveLog()">Salvar avaliação</button>`)}
+${card("Gráfico de peso",logs.length?`<div class="chart">${logs.slice(-7).map(l=>{const vals=logs.slice(-7).map(x=>Number(x.weight));const min=Math.min(...vals),max=Math.max(...vals);const h=max===min?65:25+(Number(l.weight)-min)/(max-min)*85;return `<div class="barwrap"><b>${l.weight}</b><div class="bar" style="height:${h}px"></div><small>${l.date.slice(0,5)}</small></div>`}).join("")}</div>`:`<p class="muted">Registre avaliações para visualizar o gráfico.</p>`)}
+${card("Histórico",logs.length?`<div>${logs.slice().reverse().map(l=>`<div class="exercise"><span class="name"><b>${l.date}</b><small>${l.waist?l.waist+" cm de cintura · ":""}${l.notes||"Sem observações"}</small></span><b>${l.weight} kg</b></div>`).join("")}</div>`:`<p class="muted">Ainda não há avaliações salvas. Registre a primeira acima.</p>`)}
+<p class="muted">Compare a tendência, não apenas uma pesagem isolada. A cintura, a força e a disposição também importam.</p>`;
+}else if(tab==="agenda"){
+const today=new Date(),monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
+const days=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+app.innerHTML=`<h2 class="section">Agenda semanal</h2><p class="muted">Toque em um dia para abrir a sessão correspondente.</p>${card("Sua semana",days.map((d,i)=>{const dt=new Date(monday);dt.setDate(monday.getDate()+i);return `<div class="exercise" onclick="setDay('${d}');nav('treino')" style="cursor:pointer"><span class="name"><b>${d}</b><small>${dt.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"})} · ${plans[d].type}</small></span><span class="pill">${["Segunda","Quarta","Sexta"].includes(d)?"Força":d==="Domingo"?"Pausa":"Leve"}</span></div>`}).join(""))}<div class="notice">A agenda é flexível. Se estiver cansado ou com dor, reduza a sessão ou descanse.</div>`;
+}else{
+app.innerHTML=`<h2 class="section">Guia do programa</h2>
+${card("Como começar",`<div class="food">1. Nas primeiras duas semanas, priorize aprender os movimentos.<br>2. Use cargas moderadas e técnica controlada.<br>3. Faça 5–10 minutos de aquecimento.<br>4. Evite treinar até a falha neste início.<br>5. Durma de 7 a 9 horas, quando possível.</div>`)}
+${card("Organização semanal",`<div class="food">Segunda: musculação A.<br>Terça: recuperação ativa.<br>Quarta: musculação B.<br>Quinta: caminhada e mobilidade.<br>Sexta: musculação C.<br>Sábado: atividade leve opcional.<br>Domingo: descanso.</div>`)}
+${card("Aviso importante",`Este plano é um ponto de partida geral. A atividade atual é irregular, então aumente o volume gradualmente. Se tiver doença, lesão, dor ou sintomas como tontura, dor no peito ou falta de ar fora do esperado, interrompa e procure orientação profissional.`)}
+${card("Backup dos seus dados",`<p class="muted">Exporte seus registros para guardar uma cópia e importe em outro aparelho.</p><div class="grid2"><button class="action" onclick="exportBackup()">Exportar backup</button><button class="action secondary" onclick="document.getElementById('backupFile').click()">Importar backup</button></div><input id="backupFile" type="file" accept="application/json" hidden onchange="importBackup(event)">`)}
+${card("Demonstrações dos exercícios",`<p class="muted">Links de busca para localizar demonstrações em vídeo. Confira a técnica com um profissional.</p><div class="food">${["Leg press","Mesa flexora","Stiff com halteres","Supino máquina","Remada baixa","Puxada frontal","Elevação pélvica","Dead bug"].map(x=>`<p><a style="color:var(--green)" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x+" execução correta educação física")}">${x} · buscar vídeo ↗</a></p>`).join("")}</div>`)}
+${card("Instalar no celular",`<p class="muted">Depois de publicar este app em um endereço HTTPS, abra o link no Chrome do Android, toque no menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.</p><button class="action" id="install" hidden>Instalar aplicativo</button><p class="muted">Os registros ficam salvos no armazenamento local deste navegador. Faça backup dos dados se trocar de aparelho ou limpar os dados do navegador.</p>`)}
+`}
+wire();
+}
+function wire(){
+document.querySelectorAll("[data-week]").forEach(el=>el.onchange=()=>{let a=load("week",[]),i=+el.dataset.week;a=el.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);store("week",a);let b=document.getElementById("weekbar");if(b)b.style.width=(a.length/4*100)+"%";let c=document.getElementById("weekcount");if(c)c.textContent=a.length+" de 4 metas concluídas";});
+let b=document.getElementById("weekbar"),c=document.getElementById("weekcount");if(b){let n=load("week",[]).length;b.style.width=n/4*100+"%";c.textContent=n+" de 4 metas concluídas"}
+document.querySelectorAll("[data-ex]").forEach(el=>el.onchange=()=>{let a=load("done",[]),k=el.dataset.ex;a=el.checked?[...a,k]:a.filter(x=>x!==k);store("done",a);el.closest(".exercise").classList.toggle("done",el.checked)});
+}
+function setDay(d){day=d;render()}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function startTimer(){if(interval)return;interval=setInterval(()=>{timer--;let el=document.getElementById("timer");if(el)el.textContent=fmt(timer);if(timer<=0){clearInterval(interval);interval=null;timer=0;if(navigator.vibrate)navigator.vibrate([200,100,200]);}},1000)}
+function resetTimer(){clearInterval(interval);interval=null;timer=90;let el=document.getElementById("timer");if(el)el.textContent=fmt(timer)}
+function saveLog(){let w=document.getElementById("weight").value,wa=document.getElementById("waist").value,n=document.getElementById("notes").value;if(!w||Number(w)<=0){alert("Informe um peso válido.");return}store("weight",w);store("waist",wa);let logs=load("logs",[]);logs.push({date:new Date().toLocaleDateString("pt-BR"),weight:w,waist:wa,notes:n});store("logs",logs);render()}
+function exportBackup(){const keys=["weight","waist","logs","done","week"];const data={app:"Projeto Shape",version:2,exportedAt:new Date().toISOString(),data:{}};keys.forEach(k=>data.data[k]=load(k,null));const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="projeto-shape-backup.json";a.click();URL.revokeObjectURL(url)}
+function importBackup(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(obj.app!=="Projeto Shape"||!obj.data)throw new Error("invalid");Object.entries(obj.data).forEach(([k,v])=>{if(["weight","waist","logs","done","week"].includes(k)&&v!==null)store(k,v)});alert("Backup importado com sucesso.");render()}catch(e){alert("Arquivo de backup inválido.")}};reader.readAsText(file)}
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
